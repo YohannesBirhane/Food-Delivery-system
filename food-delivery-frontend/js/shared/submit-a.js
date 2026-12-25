@@ -7,6 +7,12 @@ function handleSubmit(event) {
   const fields = formObject(form);
   const user = currentUser();
 
+  if (type === 'contact') {
+    form.reset();
+    toast('Thanks for reaching out! We received your message.');
+    return;
+  }
+
   if (type === 'login') {
     const account = state.users.find((entry) => entry.phone === fields.phone.trim() && entry.password === fields.password);
     if (!account) return toast('Phone number or password is incorrect.', 'error');

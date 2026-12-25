@@ -18,7 +18,18 @@ function clone(value) {
 function loadState() {
   try {
     const saved = localStorage.getItem(STORE_KEY);
-    if (saved) return JSON.parse(saved);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed.vendors)) {
+        const seedById = new Map(window.CAMPUSBITE_SEED.vendors.map((v) => [v.id, v.logoUrl]));
+        parsed.vendors.forEach((v) => {
+          if (v.logoUrl && /^public\/(addinas|ahadu|crispy|jbrand|shaffe)\.png$/i.test(v.logoUrl) && seedById.has(v.id)) {
+            v.logoUrl = seedById.get(v.id);
+          }
+        });
+      }
+      return parsed;
+    }
   } catch (error) {
     console.warn('Could not restore prototype data from local storage.', error);
   }
@@ -146,7 +157,8 @@ function safeImage(path) {
 
 function vendorImage(vendor) {
   const image = safeImage(vendor.logoUrl);
-  return image
-    ? `<img src="${esc(image)}" alt="${esc(vendor.businessName)}" loading="lazy">`
+  const src = image.startsWith('public/') ? `./${image}` : image;
+  return src
+    ? `<img src="${esc(src)}" alt="${esc(vendor.businessName)}" loading="lazy">`
     : `<span class="vendor-monogram">${esc(vendor.businessName.split(/\s+/).map((part) => part[0]).slice(0, 2).join(''))}</span>`;
 }

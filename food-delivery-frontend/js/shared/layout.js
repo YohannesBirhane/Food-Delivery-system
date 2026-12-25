@@ -60,7 +60,7 @@ function roleShell(user, active, content) {
     <div class="app-shell">
       <aside class="sidebar">
         <a class="brand brand-sidebar" href="#${base}/home">
-          <span class="brand-mark">cb</span>
+          <span class="brand-mark"><img src="./public/logo.png" alt="CampusBite logo"></span>
           <span>campus<span class="brand-accent">bite</span></span>
         </a>
         <div class="side-label">${esc(base)} workspace</div>
@@ -85,7 +85,7 @@ function roleShell(user, active, content) {
         <header class="topbar">
           <div class="mobile-brand">
             <a class="brand" href="#${base}/home">
-              <span class="brand-mark">cb</span>
+              <span class="brand-mark"><img src="./public/logo.png" alt="CampusBite logo"></span>
               <span>campus<span class="brand-accent">bite</span></span>
             </a>
           </div>
@@ -125,11 +125,13 @@ function publicHeader() {
   return `
     <header class="public-header">
       <a class="brand" href="#landing">
-        <span class="brand-mark">cb</span>
+        <span class="brand-mark"><img src="./public/logo.png" alt="CampusBite logo"></span>
         <span>campus<span class="brand-accent">bite</span></span>
       </a>
       <nav>
-        <a href="#landing">How it works</a>
+        <a href="#how-it-works" data-action="scroll-how-it-works">How it works</a>
+        <a href="#about">About us</a>
+        <a href="#contact">Contact</a>
         <a href="#login">Sign in</a>
         <a class="button button-small button-primary" href="#register">Create student account</a>
       </nav>

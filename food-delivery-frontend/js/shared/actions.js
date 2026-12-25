@@ -5,6 +5,25 @@ function handleClick(event) {
   const user = currentUser();
   const order = state.orders.find((item) => item.id === Number(id));
 
+  if (action === 'scroll-how-it-works') {
+    event.preventDefault();
+    const go = () => {
+      const target = document.getElementById('how-it-works');
+      if (!target) return;
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      target.classList.remove('is-highlighted');
+      void target.offsetWidth;
+      target.classList.add('is-highlighted');
+      window.setTimeout(() => target.classList.remove('is-highlighted'), 1400);
+    };
+    if (routeInfo().role !== 'landing') {
+      location.hash = '#landing';
+      window.setTimeout(go, 60);
+    } else {
+      go();
+    }
+    return;
+  }
   if (action === 'logout') {
     state.sessionUserId = null;
     persist();

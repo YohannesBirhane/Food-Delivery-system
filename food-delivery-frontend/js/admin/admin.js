@@ -11,40 +11,41 @@ function renderAdmin(route, user) {
 }
 
 function renderAdminHome() {
-  const delivered = state.orders.filter((order) => order.status === 'delivered');
   const active = state.orders.filter((order) => !['delivered', 'cancelled', 'rejected'].includes(order.status));
-  const revenue = delivered.reduce((sum, order) => sum + order.subtotal, 0);
   const latest = state.orders.slice().sort(byNewest).slice(0, 6);
   const counts = ['pending', 'confirmed', 'preparing', 'ready', 'picked_up', 'delivered', 'cancelled', 'rejected']
     .map((status) => ({ status, count: state.orders.filter((order) => order.status === status).length }));
-  const maxCount = Math.max(1, ...counts.map((entry) => entry.count));
   return `${pageTitle('PLATFORM OVERVIEW', 'Operations dashboard', 'A quick pulse on your campus marketplace.')}<div class="stats-grid four">${statCard('Total users', String(state.users.length), `${state.users.filter((item) => item.isActive).length} active accounts`, '♙')}${statCard('Vendors', String(state.vendors.length), `${state.vendors.filter((item) => item.isOpen).length} open now`, '▦')}${statCard('Riders', String(state.riders.length), `${state.riders.filter((item) => item.isAvailable).length} available`, '♧')}${statCard('Orders in progress', String(active.length), 'Across all campus vendors', '▤')}</div>
-    <div class="admin-overview-grid">
-    <section class="panel">
-    <div class="panel-heading">
-    <div>
-    <span class="eyebrow">ORDER FLOW</span>
-    <h2>Orders by status</h2>
+    <div class="admin-charts-grid">
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">DISTRIBUTION</span>
+            <h2>Order status chart</h2>
+          </div>
+        </div>
+        ${adminDonutChart(counts)}
+      </section>
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">VENDOR VOLUME</span>
+            <h2>Orders by vendor</h2>
+          </div>
+        </div>
+        ${adminVendorChart()}
+      </section>
     </div>
-    <a class="text-link" href="#admin/orders">All orders →</a>
-    </div>
-    <div class="bar-chart">${counts.filter((entry) => entry.count || ['pending', 'ready', 'delivered'].includes(entry.status)).map((entry) => `<div class="bar-row">
-    <span>${esc(statusLabel(entry.status))}</span>
-    <div class="bar-track">
-    <i style="width:${Math.max(3, entry.count / maxCount * 100)}%">
-    </i>
-    </div>
-    <b>${entry.count}</b>
-    </div>`).join('')}</div>
+    <section class="panel flow-panel">
+      <div class="panel-heading">
+        <div>
+          <span class="eyebrow">PROCESS DIAGRAM</span>
+          <h2>Order lifecycle flow</h2>
+        </div>
+        <a class="text-link" href="#admin/orders">Manage orders →</a>
+      </div>
+      ${adminFlowDiagram()}
     </section>
-    <section class="panel revenue-highlight">
-    <span class="eyebrow">DELIVERED ORDER SALES</span>
-    <div class="revenue-value">${money(revenue)}</div>
-    <p>Delivered orders · platform fee total ${money(delivered.reduce((sum, order) => sum + order.commissionAmount, 0))}</p>
-    <a class="button button-light" href="#admin/reports">Open reports →</a>
-    <div class="revenue-decoration">↗</div>
-    </section>
-    </div>
     <div class="section-heading compact-heading">
     <div>
     <span class="eyebrow">LATEST ACTIVITY</span>

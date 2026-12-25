@@ -23,6 +23,14 @@ function render() {
     app.innerHTML = renderRegister();
     return;
   }
+  if (route.role === 'about') {
+    app.innerHTML = renderAbout();
+    return;
+  }
+  if (route.role === 'contact') {
+    app.innerHTML = renderContact();
+    return;
+  }
   if (!user) {
     location.hash = '#login';
     return;

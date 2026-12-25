@@ -1,5 +1,11 @@
 function renderLanding() {
-  const open = state.vendors.filter((vendor) => vendor.isOpen);
+  const categories = [
+    ['Burgers & Grill', 'Fresh off the grill'],
+    ['Traditional Meals', 'Warm local favorites'],
+    ['Drinks & Coffee', 'Hot & iced beverages'],
+    ['Quick Snacks', 'Light bites between classes'],
+    ['Combo Deals', 'Built for student budgets']
+  ];
   return `
     <div class="public-page">
       ${publicHeader()}
@@ -7,76 +13,95 @@ function renderLanding() {
         <div class="hero-art">
           <img
             class="hero-homepage-image"
-            src="./public/home_page.png"
-            alt="Food delivery rider on a bicycle"
+            src="./public/home_page.jpg"
+            alt="CampusBite campus food delivery"
           >
         </div>
       </section>
+
+      <section class="home-stats">
+        <div class="home-stat">
+          <strong>${state.vendors.length}+</strong>
+          <span>Campus Kitchens</span>
+        </div>
+        <div class="home-stat">
+          <strong>15 min</strong>
+          <span>Average Prep &amp; Delivery</span>
+        </div>
+        <div class="home-stat">
+          <strong>ETB 25</strong>
+          <span>Flat Campus Delivery</span>
+        </div>
+        <div class="home-stat">
+          <strong>24/7</strong>
+          <span>Live Order Tracking</span>
+        </div>
+      </section>
+
+      <section class="home-categories">
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">EXPLORE BY CRAVING</span>
+            <h2>Popular categories</h2>
+            <p>Pick a category and discover kitchens open around campus.</p>
+          </div>
+          <a href="#register" class="text-link">Browse all →</a>
+        </div>
+        <div class="category-strip">
+          ${categories.map(([title, sub], i) => `
+            <a class="category-pill" href="#register">
+              <span class="category-num">0${i + 1}</span>
+              <b>${esc(title)}</b>
+              <small>${esc(sub)}</small>
+            </a>`).join('')}
+        </div>
+      </section>
+
       <section class="public-section">
         <div class="section-heading">
           <div>
-            <span class="eyebrow">AROUND YOUR CAMPUS</span>
-            <h2>What sounds good?</h2>
-            <p>Local spots students come back to.</p>
+            <span class="eyebrow">OPEN RIGHT NOW</span>
+            <h2>Campus favorites</h2>
+            <p>Trusted kitchens students order from every day.</p>
           </div>
-          <a href="#register" class="text-link">Explore all vendors <span>→</span></a>
+          <a href="#register" class="text-link">Explore all vendors →</a>
         </div>
         <div class="vendor-grid">
-          ${open.slice(0, 4).map(vendorCard).join('')}
+          ${state.vendors.slice(0, 5).map(vendorCard).join('')}
         </div>
       </section>
-      <section class="feature-strip">
-        <div>
-          <span>01</span>
-          <b>Find your favorite</b>
-          <small>Browse campus vendors and fresh menus.</small>
-        </div>
-        <div>
-          <span>02</span>
-          <b>Make it yours</b>
-          <small>Add notes, choose a payment method, and check out.</small>
-        </div>
-        <div>
-          <span>03</span>
-          <b>Meet it at your door</b>
-          <small>Follow your order from kitchen to residence hall.</small>
+
+      <section id="how-it-works" class="home-steps">
+        <div class="home-steps-inner">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">HOW IT WORKS</span>
+              <h2>Dinner in three simple steps</h2>
+            </div>
+          </div>
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-badge">1</span>
+              <h3>Browse nearby menus</h3>
+              <p>See what campus kitchens are open, compare prices, and pick your meal.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-badge">2</span>
+              <h3>Customize &amp; order</h3>
+              <p>Add special instructions, select your dorm or block, and confirm checkout.</p>
+            </article>
+            <article class="step-card">
+              <span class="step-badge">3</span>
+              <h3>Track to your door</h3>
+              <p>Follow every status update from kitchen prep to rider arrival.</p>
+            </article>
+          </div>
         </div>
       </section>
-      <footer class="public-footer">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a class="brand" href="#landing">
-              <span class="brand-mark">cb</span>
-              <span>campus<span class="brand-accent">bite</span></span>
-            </a>
-            <p>Good food belongs on campus. Order from local kitchens and get it delivered to your door.</p>
-          </div>
-          <div>
-            <h4>Platform</h4>
-            <a href="#landing">How it works</a>
-            <a href="#register">Explore vendors</a>
-            <a href="#login">Sign in</a>
-            <a href="#register">Create student account</a>
-          </div>
-          <div>
-            <h4>Roles</h4>
-            <a href="#login">Student</a>
-            <a href="#login">Vendor</a>
-            <a href="#login">Rider</a>
-            <a href="#login">Administrator</a>
-          </div>
-          <div>
-            <h4>Campus Info</h4>
-            <span>Open daily for campus dining</span>
-            <span>Local kitchens &amp; campus riders</span>
-            <a class="footer-cta" href="#login">Open workspace →</a>
-          </div>
-        </div>
-        <div class="footer-bottom">
-          <span>© 2026 CampusBite · Frontend prototype</span>
-          <span>Dark Navy &amp; Orange campus edition</span>
-        </div>
-      </footer>
+
+      ${aboutSectionHtml()}
+      ${contactSectionHtml()}
+      ${publicFooter()}
     </div>`;
 }
 
@@ -85,55 +110,36 @@ function renderLogin() {
     <div class="auth-page">
       <div class="auth-aside">
         <a class="brand brand-light" href="#landing">
-          <span class="brand-mark">cb</span>
+          <span class="brand-mark"><img src="./public/logo.png" alt="CampusBite logo"></span>
           <span>campus<span class="brand-accent">bite</span></span>
         </a>
-        <div>
-          <span class="eyebrow eyebrow-light">WELCOME BACK</span>
-          <h1>Good to see<br>you again.</h1>
-          <p>Your campus favorites are just around the corner.</p>
-          <img
-            class="auth-aside-image"
-            src="./public/login.png"
-            alt="CampusBite sign in illustration"
-          >
+        <div class="auth-visual">
+          <img class="auth-aside-image" src="./public/login.png" alt="CampusBite">
+          <p class="auth-tagline">Order. Track. Enjoy.</p>
         </div>
-        <div class="auth-aside-foot">One campus. Many good meals.</div>
+        <div class="auth-aside-foot">CampusBite</div>
       </div>
       <main class="auth-main">
-        <a href="#landing" class="back-link">← Back to CampusBite</a>
+        <a href="#landing" class="back-link">← Home</a>
         <div class="auth-card">
-          <span class="eyebrow">YOUR WORKSPACE</span>
           <h2>Sign in</h2>
-          <p class="muted">Use your phone number and password.</p>
+          <p class="muted">Enter your phone and password.</p>
           <form data-form="login" class="form-stack">
-            <label>
-              Phone number
-              <input name="phone" autocomplete="tel" inputmode="tel" required placeholder="555 000 0002">
-            </label>
-            <label>
-              Password
-              <input name="password" type="password" autocomplete="current-password" required placeholder="Your password">
-            </label>
-            <button class="button button-primary button-full" type="submit">
-              Continue to your dashboard <span>→</span>
-            </button>
+            <label>Phone number<input name="phone" autocomplete="tel" inputmode="tel" required placeholder="555 000 0002"></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" required placeholder="Password"></label>
+            <button class="button button-primary button-full button-large" type="submit">Sign in <span>→</span></button>
           </form>
-          <p class="auth-switch">
-            New to CampusBite? <a href="#register">Create a student account</a>
-          </p>
+          <p class="auth-switch">No account? <a href="#register">Create one</a></p>
           <details class="demo-credentials">
-            <summary>Demo accounts for each role</summary>
+            <summary>Demo accounts</summary>
             <div class="credentials-grid">
               <span><b>Student</b><code>5550000002 / student123</code></span>
               <span><b>Vendor</b><code>5550000003 / vendor123</code></span>
               <span><b>Rider</b><code>5550000004 / rider123</code></span>
               <span><b>Admin</b><code>5550000001 / admin123</code></span>
             </div>
-            <small>Prototype only. These demo credentials are stored locally in your browser.</small>
           </details>
           <button class="text-button reset-demo" data-action="reset-demo">Reset demo data</button>
-          <div class="prototype-note">Frontend prototype · no server connection</div>
         </div>
       </main>
     </div>`;
@@ -144,59 +150,31 @@ function renderRegister() {
     <div class="auth-page">
       <div class="auth-aside">
         <a class="brand brand-light" href="#landing">
-          <span class="brand-mark">cb</span>
+          <span class="brand-mark"><img src="./public/logo.png" alt="CampusBite logo"></span>
           <span>campus<span class="brand-accent">bite</span></span>
         </a>
-        <div>
-          <span class="eyebrow eyebrow-light">YOUR CAMPUS, ON THE MENU</span>
-          <h1>Good food<br>is closer than<br>you think.</h1>
-          <p>Create your student account to discover nearby kitchens and follow every order.</p>
-          <img
-            class="auth-aside-image"
-            src="./public/login.png"
-            alt="CampusBite registration illustration"
-          >
+        <div class="auth-visual">
+          <img class="auth-aside-image" src="./public/login.png" alt="CampusBite">
+          <p class="auth-tagline">Order. Track. Enjoy.</p>
         </div>
-        <div class="auth-aside-foot">Student accounts are open for registration.</div>
+        <div class="auth-aside-foot">CampusBite</div>
       </div>
       <main class="auth-main">
-        <a href="#landing" class="back-link">← Back to CampusBite</a>
+        <a href="#landing" class="back-link">← Home</a>
         <div class="auth-card">
-          <span class="eyebrow">GET STARTED</span>
           <h2>Create account</h2>
-          <p class="muted">A few details, then you're ready to order.</p>
+          <p class="muted">Student registration.</p>
           <form data-form="register" class="form-stack">
             <div class="form-row">
-              <label>
-                First name
-                <input name="firstName" required autocomplete="given-name">
-              </label>
-              <label>
-                Last name
-                <input name="lastName" required autocomplete="family-name">
-              </label>
+              <label>First name<input name="firstName" required autocomplete="given-name" placeholder="Maya"></label>
+              <label>Last name<input name="lastName" required autocomplete="family-name" placeholder="Tesfaye"></label>
             </div>
-            <label>
-              Student ID
-              <input name="studentId" required placeholder="e.g. STU-20542">
-            </label>
-            <label>
-              Phone number
-              <input name="phone" required autocomplete="tel" inputmode="tel" placeholder="555 000 0000">
-            </label>
-            <label>
-              Password
-              <input name="password" type="password" minlength="6" required autocomplete="new-password">
-              <small>At least 6 characters.</small>
-            </label>
-            <button class="button button-primary button-full" type="submit">
-              Create student account <span>→</span>
-            </button>
+            <label>Student ID<input name="studentId" required placeholder="STU-20542"></label>
+            <label>Phone number<input name="phone" required autocomplete="tel" inputmode="tel" placeholder="555 000 0000"></label>
+            <label>Password<input name="password" type="password" minlength="6" required autocomplete="new-password" placeholder="Min. 6 characters"></label>
+            <button class="button button-primary button-full button-large" type="submit">Create account <span>→</span></button>
           </form>
-          <p class="auth-switch">
-            Already have an account? <a href="#login">Sign in</a>
-          </p>
-          <div class="prototype-note">Vendor and rider accounts are managed by an administrator.</div>
+          <p class="auth-switch">Have an account? <a href="#login">Sign in</a></p>
         </div>
       </main>
     </div>`;
