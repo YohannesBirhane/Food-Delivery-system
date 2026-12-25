@@ -91,7 +91,6 @@
 .toast-error { border-color: rgba(236, 127, 45, .42); color: #EC7F2D; }
 @keyframes toast-in { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
 
-.nav-link.is-active,
 .stat-icon,
 .empty-icon,
 .avatar-fallback,
@@ -117,13 +116,11 @@
   color: var(--navy);
 }
 
-.nav-link.is-active,
 .vendor-status-banner,
 .rider-availability,
 .availability-toggle.toggle-on {
   border: 1px solid var(--line);
 }
 
-.nav-link.is-active { box-shadow: none; }
 .availability-off { background: white; }
 .notification-unread { background: white; }
