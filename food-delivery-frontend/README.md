@@ -1,16 +1,32 @@
-# React + Vite
+# CampusBite frontend prototype
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This is a standalone HTML, CSS, and vanilla JavaScript prototype. It runs without Go, a database, API server, package manager, or third-party browser libraries.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+From this directory, start any static file server. For example, with Python installed:
 
-## React Compiler
+```powershell
+python -m http.server 4173
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open `http://localhost:4173` in a browser. You can also open `index.html` directly, although browser storage behavior for local files varies.
 
-## Expanding the ESLint configuration
+## Demo accounts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Sign in with a phone number and password:
+
+| Role | Phone | Password |
+| --- | --- | --- |
+| Student | `5550000002` | `student123` |
+| Vendor | `5550000003` | `vendor123` |
+| Rider | `5550000004` | `rider123` |
+| Administrator | `5550000001` | `admin123` |
+
+Student registration is available from the sign-in or landing page. Vendor and rider accounts can be created from the administrator workspace.
+
+## Data and prototype limitations
+
+All accounts, workflows, orders, reviews, and notifications use seeded mock data saved to this browser's `localStorage` under `campusbite-prototype-v1`. Clear that key in browser storage to restore the initial sample data. This is a single-browser demonstration, not a secure account system; passwords are stored locally as demo data.
+
+Payment processing, location services, live messaging, and server/API communication are intentionally not connected. Payment selections are recorded as pending; locations are entered manually.
