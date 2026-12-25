@@ -1,0 +1,22 @@
+.toggle-line { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
+.switch { position: relative; display: inline-flex; width: 43px; height: 24px; flex: 0 0 43px; align-items: center; padding: 3px; border: 0; border-radius: 20px; background: rgba(3, 3, 89, .22); cursor: pointer; }
+.switch::after { width: 18px; height: 18px; border-radius: 50%; background: white; box-shadow: 0 1px 3px rgba(3, 3, 89, .28); content: ''; transition: transform .18s; }
+.switch.is-on { background: #EC7F2D; }
+.switch.is-on::after { transform: translateX(19px); }
+.switch-label { display: grid; gap: 3px; }
+.switch-label strong { font-size: 12px; }
+.switch-label small { font-size: 10px; }
+.menu-table { width: 100%; }
+.menu-row { display: grid; grid-template-columns: minmax(140px, 1.4fr) minmax(80px, .7fr) minmax(75px, .6fr) auto auto; align-items: center; gap: 15px; padding: 12px 0; border-top: 1px solid var(--line); }
+.menu-row strong, .menu-row small { display: block; }
+.menu-row strong { font-size: 11px; }
+.menu-row small { font-size: 10px; }
+.menu-actions { display: flex; gap: 7px; }
+
+.vendor-status-banner, .rider-availability { display: flex; align-items: center; gap: 16px; padding: 18px 20px; border: 1px solid rgba(236, 127, 45, .3); border-radius: 12px; background: rgba(236, 127, 45, .08); }
+.vendor-status-banner > div:nth-child(2), .rider-availability > div:nth-child(2) { flex: 1; }
+.vendor-status-banner h2, .rider-availability h2 { margin: 0 0 4px; font-size: 17px; }
+.vendor-status-banner p, .rider-availability p { margin: 0; font-size: 11px; }
+.status-illustration, .availability-orb { display: grid; width: 42px; height: 42px; flex: 0 0 42px; place-items: center; border-radius: 12px; background: white; color: #EC7F2D; font-size: 20px; }
+.button-light-outline { border-color: rgba(236, 127, 45, .4); background: white; color: #030359; }
+.button-light-outline:hover { background: rgba(236, 127, 45, .08); }
